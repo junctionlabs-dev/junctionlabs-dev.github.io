@@ -1,501 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JunctionLabs — Web Apps, Automation & AI Tools</title>
-    <meta name="description" content="We build web apps, automation scripts, browser extensions, and AI-powered tools. Hire us for your next project.">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JunctionLabs — Cinematic Ad Films, Reels &amp; Web Apps</title>
+<meta name="description" content="Cinematic ad films, festive greeting videos and Reels for businesses in India and the Gulf. From the creators of Tale Junction. Websites, web apps and automation too.">
+<meta property="og:title" content="JunctionLabs — Cinematic Ad Films for Brands">
+<meta property="og:description" content="Ad films, festive greetings and Reels for businesses. From the creators of Tale Junction.">
+<meta property="og:image" content="media/hero-reel.jpg">
+<link rel="icon" href="media/tj-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0b1628;--deep:#060e1c;--card:#0f1f38;--line:rgba(244,184,69,.18);--gold:#f4b845;--gold-hi:#ffe2a0;--gold-lo:#c98a1e;--ink:#f3f6fb;--mute:#a9b6c9;--wa:#25D366}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;background:var(--deep);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.02em;line-height:1.1}
+  .gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .kicker{font-weight:700;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a1203;box-shadow:0 10px 30px rgba(244,184,69,.25)}
+  .btn-wa{background:var(--wa);color:#05230f}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.28);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
 
-        :root {
-            --primary: #6366F1;
-            --primary-dark: #4F46E5;
-            --accent: #10B981;
-            --bg: #0F172A;
-            --bg-card: #1E293B;
-            --bg-light: #334155;
-            --text: #F1F5F9;
-            --text-muted: #94A3B8;
-            --border: #475569;
-            --radius: 16px;
-        }
+  /* nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.solid{background:rgba(6,14,28,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:Sora;font-weight:800;font-size:1.25rem}
+  .brand img{width:38px;height:38px;border-radius:50%;border:1px solid var(--line)}
+  .nav-links{display:flex;gap:30px;list-style:none;font-size:.92rem;font-weight:600;color:var(--mute)}
+  .nav-links a:hover{color:var(--gold-hi)}
+  nav .btn{padding:10px 20px;font-size:.9rem}
 
-        html { scroll-behavior: smooth; }
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,28,.94) 0%,rgba(6,14,28,.72) 45%,rgba(6,14,28,.25) 100%),linear-gradient(0deg,var(--deep) 0%,rgba(6,14,28,0) 30%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:80px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.9rem);font-weight:800;max-width:760px;margin:18px 0 22px}
+  .hero p.lead{font-size:1.2rem;color:var(--mute);max-width:560px;margin-bottom:36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .proof{display:flex;gap:44px;flex-wrap:wrap;margin-top:60px}
+  .proof b{display:block;font-family:Sora;font-size:1.7rem;color:var(--ink)}
+  .proof span{color:var(--mute);font-size:.88rem}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
+  section{padding:110px 0}
+  .head{max-width:640px;margin-bottom:54px}
+  .head h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 14px}
+  .head p{color:var(--mute);font-size:1.08rem}
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+  /* work */
+  .reel{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .phone{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#000;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .3s}
+  .phone:hover{transform:translateY(-6px)}
+  .phone video{width:100%;height:100%;object-fit:cover;display:block}
+  .phone .cap{position:absolute;inset:auto 0 0 0;padding:44px 16px 16px;background:linear-gradient(0deg,rgba(6,14,28,.95),rgba(6,14,28,0))}
+  .phone .cap small{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .phone .cap b{font-family:Sora;font-size:1rem}
+  .note{margin-top:26px;color:var(--mute);font-size:.92rem}
+  .note a{color:var(--gold-hi);font-weight:700}
 
-        /* NAV */
-        nav {
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
-        }
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .s{background:linear-gradient(180deg,var(--card),rgba(15,31,56,.4));border:1px solid var(--line);border-radius:20px;padding:30px;transition:border-color .25s,transform .25s}
+  .s:hover{border-color:rgba(244,184,69,.55);transform:translateY(-4px)}
+  .s svg{width:44px;height:44px;margin-bottom:18px}
+  .s h3{font-size:1.15rem;margin-bottom:10px}
+  .s p{color:var(--mute);font-size:.93rem}
+  .s.wide{grid-column:span 3;display:flex;gap:28px;align-items:center}
+  .s.wide svg{margin:0;flex:0 0 auto}
 
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  /* packages */
+  .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .p{border:1px solid var(--line);border-radius:22px;padding:34px 30px;background:var(--navy);display:flex;flex-direction:column}
+  .p.hot{border-color:var(--gold);background:linear-gradient(180deg,#14284a,var(--navy));box-shadow:0 20px 60px rgba(244,184,69,.12)}
+  .p .tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#1a1203;background:var(--gold);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .p h3{font-size:1.25rem}
+  .price{font-family:Sora;font-weight:800;font-size:2.1rem;margin:14px 0 2px}
+  .price small{font-size:.95rem;color:var(--mute);font-weight:600}
+  .inr{color:var(--mute);font-size:.88rem;margin-bottom:20px}
+  .p ul{list-style:none;display:grid;gap:10px;margin-bottom:28px;font-size:.94rem}
+  .p li::before{content:"✦";color:var(--gold);margin-right:10px}
+  .p .btn{margin-top:auto;justify-content:center}
 
-        .nav-brand {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-        }
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:st}
+  .st{border-top:2px solid var(--gold);padding-top:22px}
+  .st b{font-family:Sora;font-size:1.05rem;display:block;margin-bottom:8px}
+  .st p{color:var(--mute);font-size:.92rem}
 
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
+  /* tech */
+  .tech{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .t{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--navy)}
+  .t h3{font-size:1.05rem;margin-bottom:6px}
+  .t p{color:var(--mute);font-size:.9rem;margin-bottom:12px}
+  .t a{color:var(--gold-hi);font-weight:700;font-size:.88rem}
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
+  /* cta */
+  .cta{text-align:center;background:radial-gradient(60% 80% at 50% 0%,#15305a 0%,var(--deep) 70%)}
+  .cta h2{font-size:clamp(2.1rem,4.5vw,3.4rem);max-width:760px;margin:16px auto 18px}
+  .cta p{color:var(--mute);font-size:1.1rem;margin-bottom:34px}
+  .cta .hero-ctas{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:var(--gold-hi)}
+  .fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:60}
+  .fab svg{width:30px;height:30px}
 
-        .nav-links a:hover { color: var(--text); }
+  .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rise.in{opacity:1;transform:none}
 
-        /* HERO */
-        .hero {
-            padding: 100px 0 80px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 36px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text);
-            border: 2px solid var(--border);
-        }
-        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-
-        /* SECTIONS */
-        section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 48px;
-            font-size: 1.05rem;
-        }
-
-        /* SERVICES */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-
-        .service-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* PROJECTS */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-
-        .project-preview {
-            height: 180px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .project-preview.purple { background: linear-gradient(135deg, #4F46E5, #7C3AED); }
-        .project-preview.green { background: linear-gradient(135deg, #059669, #10B981); }
-        .project-preview.orange { background: linear-gradient(135deg, #D97706, #F59E0B); }
-        .project-preview.blue { background: linear-gradient(135deg, #0284C7, #38BDF8); }
-        .project-preview.pink { background: linear-gradient(135deg, #DB2777, #EC4899); }
-
-        .project-info {
-            padding: 24px;
-        }
-
-        .project-info h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-
-        .project-info p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 14px;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            padding: 4px 10px;
-            background: var(--bg-light);
-            border-radius: 4px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        /* SKILLS */
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        .skill-badge {
-            padding: 10px 20px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* CTA */
-        .cta {
-            text-align: center;
-            padding: 80px 0;
-        }
-
-        .cta h2 {
-            font-size: 2.2rem;
-            margin-bottom: 16px;
-        }
-
-        .cta p {
-            color: var(--text-muted);
-            margin-bottom: 32px;
-            font-size: 1.1rem;
-        }
-
-        /* FOOTER */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 32px 0;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.4rem; }
-            .hero p { font-size: 1rem; }
-            .nav-links { display: none; }
-            .services-grid, .projects-grid { grid-template-columns: 1fr; }
-            section { padding: 60px 0; }
-        }
-    </style>
+  @media (max-width:980px){
+    .reel{grid-template-columns:repeat(5,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+    .phone{scroll-snap-align:start}
+    .svc,.pk{grid-template-columns:1fr}
+    .s.wide{grid-column:auto;display:block}.s.wide svg{margin-bottom:18px}
+    .steps{grid-template-columns:1fr 1fr}
+    .tech{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    section{padding:80px 0}
+    .proof{gap:28px}
+    .steps{grid-template-columns:1fr}
+    nav .btn span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-    <div class="container">
-        <a href="#" class="nav-brand">JunctionLabs</a>
-        <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Hire Me</a></li>
-        </ul>
-    </div>
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><img src="media/tj-logo.png" alt="">JunctionLabs</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#tech">Tech</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/918075667072?text=Hi%2C%20I%27d%20like%20a%20video%20for%20my%20business" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="container">
-        <h1>I Build Tools That<br>Save You Time</h1>
-        <p>Web apps, automation bots, browser extensions, and AI-powered tools. If it can be automated, I'll build it.</p>
-        <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary">Hire Me</a>
-            <a href="#projects" class="btn btn-outline">See My Work</a>
-        </div>
+<header class="hero">
+  <video autoplay muted loop playsinline poster="media/hero-reel.jpg"><source src="media/hero-reel.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div class="kicker">Ad films · Reels · Festive greetings</div>
+    <h1>Cinematic ads that make your brand <span class="gold">unforgettable.</span></h1>
+    <p class="lead">We turn your business into a story people stop scrolling for: 3D, AI and cinematic films for brands in India and the Gulf. From the creators of Tale Junction.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="https://wa.me/918075667072?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20an%20ad%20film" target="_blank" rel="noopener">Get a free quote</a>
+      <a class="btn btn-ghost" href="#work">▶ See our work</a>
     </div>
+    <div class="proof">
+      <div><b>26K+</b><span>followers on Tale Junction</span></div>
+      <div><b>16:9 + 9:16</b><span>every film, every platform</span></div>
+      <div><b>Voice + music</b><span>included in every ad</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head rise">
+      <div class="kicker">Our work</div>
+      <h2>Stories our audience loves. <span class="gold">Ads brands remember.</span></h2>
+      <p>Every piece below was made by us, from script and look to voice, music and final edit.</p>
+    </div>
+    <div class="reel rise">
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/ad-cargo.jpg" data-src="media/ad-cargo.mp4"></video><div class="cap"><small>Concept ad</small><b>Logistics · Specialised cargo</b></div></div>
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/ad-newyear.jpg" data-src="media/ad-newyear.mp4"></video><div class="cap"><small>Festive greeting</small><b>New Year 2027</b></div></div>
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/story-pathu.jpg" data-src="media/story-pathu.mp4"></video><div class="cap"><small>Cinematic story</small><b>Pathu Roopa</b></div></div>
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/story-amma.jpg" data-src="media/story-amma.mp4"></video><div class="cap"><small>3D story</small><b>Ammayude Phone</b></div></div>
+      <div class="phone"><video muted loop playsinline preload="none" poster="media/story-achan.jpg" data-src="media/story-achan.mp4"></video><div class="cap"><small>3D story</small><b>Pishukkan Achan</b></div></div>
+    </div>
+    <p class="note rise">Want the full ad with sound? <a href="https://wa.me/918075667072?text=Hi%2C%20please%20send%20me%20your%20full%20ad%20samples" target="_blank" rel="noopener">Ask us on WhatsApp →</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@talejunction-nj" target="_blank" rel="noopener">Watch the stories on YouTube →</a></p>
+  </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services">
-    <div class="container">
-        <h2 class="section-title">What I Build</h2>
-        <p class="section-subtitle">From idea to deployed product — fast, clean, and functional.</p>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🌐</div>
-                <h3>Web Applications</h3>
-                <p>Full-stack web apps with dashboards, user auth, databases, and clean mobile-friendly UI. Flask, Streamlit, or custom.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🤖</div>
-                <h3>Automation & Bots</h3>
-                <p>Browser automation, web scraping, form fillers, data pipelines. If you're doing it manually and it's repetitive — I automate it.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🧩</div>
-                <h3>Browser Extensions</h3>
-                <p>Chrome extensions and Tampermonkey scripts that add features to any website. Productivity tools, autofill, UI mods.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">⚡</div>
-                <h3>AI-Powered Tools</h3>
-                <p>Content generators, prompt pipelines, chatbot integrations. Leverage AI APIs to build smart tools for your workflow.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📊</div>
-                <h3>Dashboards & Reports</h3>
-                <p>Auto-generated reports from your data sources. Pull from APIs, databases, or spreadsheets into clean visual dashboards.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🎬</div>
-                <h3>AI Video Content</h3>
-                <p>Structured prompt workflows for AI-generated animated shorts. Script-to-screen pipelines for Kling, Runway, Sora.</p>
-            </div>
-        </div>
+<section id="services" style="background:var(--navy)">
+  <div class="wrap">
+    <div class="head rise">
+      <div class="kicker">What we do</div>
+      <h2>Everything your brand needs to <span class="gold">look premium online.</span></h2>
     </div>
+    <div class="svc">
+      <div class="s rise"><svg viewBox="0 0 48 48" fill="none" stroke="#f4b845" stroke-width="2.4"><rect x="5" y="12" width="28" height="24" rx="4"/><path d="M33 20l10-6v20l-10-6z"/></svg><h3>Ad films</h3><p>30–60 second brand films with a 3D, AI or cinematic look. Script, voiceover and music included, delivered in 16:9 and 9:16.</p></div>
+      <div class="s rise"><svg viewBox="0 0 48 48" fill="none" stroke="#f4b845" stroke-width="2.4"><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/><circle cx="24" cy="24" r="6"/></svg><h3>Festive greetings</h3><p>Eid, Onam, Diwali, National Day, New Year: branded greeting videos your customers actually share.</p></div>
+      <div class="s rise"><svg viewBox="0 0 48 48" fill="none" stroke="#f4b845" stroke-width="2.4"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 20l8 4-8 4z" fill="#f4b845"/></svg><h3>Monthly Reels</h3><p>A steady stream of Reels and Shorts for your page, planned around your offers and seasons.</p></div>
+      <div class="s wide rise"><svg viewBox="0 0 48 48" fill="none" stroke="#f4b845" stroke-width="2.4"><rect x="4" y="8" width="40" height="28" rx="4"/><path d="M16 42h16M24 36v6M12 18l6 4-6 4M22 26h12"/></svg><div><h3>Websites, web apps &amp; automation</h3><p>Business websites, booking and order systems, dashboards, AI WhatsApp assistants and automation that save your team hours every week.</p></div></div>
+    </div>
+  </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-    <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Real things I've built and shipped.</p>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-preview purple">💰</div>
-                <div class="project-info">
-                    <h3>SplitKaro</h3>
-                    <p>Dead-simple expense splitter. Share a link, split costs, settle via UPI. No app install needed. PWA enabled.</p>
-                    <div class="project-tags">
-                        <span class="tag">Flask</span>
-                        <span class="tag">SQLite</span>
-                        <span class="tag">PWA</span>
-                        <span class="tag">UPI</span>
-                    </div>
-                    <a href="https://github.com/junctionlabs-dev/splitkaro" target="_blank" style="display:inline-block;margin-top:12px;color:var(--primary);font-size:0.85rem;font-weight:600;text-decoration:none;">View Code →</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-preview green">⚽</div>
-                <div class="project-info">
-                    <h3>World Cup Predictions</h3>
-                    <p>Multi-player prediction game for FIFA World Cup 2026. Leaderboards, scoring system, group management.</p>
-                    <div class="project-tags">
-                        <span class="tag">Flask</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">Real-time</span>
-                    </div>
-                    <a href="https://wc-predictions-whsi.onrender.com/" target="_blank" style="display:inline-block;margin-top:12px;color:var(--primary);font-size:0.85rem;font-weight:600;text-decoration:none;">Live Demo →</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-preview orange">🔧</div>
-                <div class="project-info">
-                    <h3>Bulk Form Automation Extension</h3>
-                    <p>Browser extension that bypasses manual form-filling by directly calling APIs. Turns 20-minute tasks into one-click operations.</p>
-                    <div class="project-tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Browser Extension</span>
-                        <span class="tag">REST API</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-preview blue">📈</div>
-                <div class="project-info">
-                    <h3>Auto Report Dashboard</h3>
-                    <p>Pulls ticket/task data from APIs, parses structured comments, and generates clean HTML reports with team metrics and trends.</p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Streamlit</span>
-                        <span class="tag">API Integration</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-preview pink">🎬</div>
-                <div class="project-info">
-                    <h3>Forest Junction</h3>
-                    <p>AI-animated short film series. Structured prompt workflows for character design, scene composition, and video generation.</p>
-                    <div class="project-tags">
-                        <span class="tag">AI Video</span>
-                        <span class="tag">Kling</span>
-                        <span class="tag">Highsfield</span>
-                        <span class="tag">Flow AI</span>
-                        <span class="tag">Storytelling</span>
-                    </div>
-                    <a href="https://www.instagram.com/forestjunctionnj/" target="_blank" style="display:inline-block;margin-top:12px;color:var(--primary);font-size:0.85rem;font-weight:600;text-decoration:none;">Watch on Instagram →</a>
-                </div>
-            </div>
-        </div>
+<section id="packages">
+  <div class="wrap">
+    <div class="head rise">
+      <div class="kicker">Packages</div>
+      <h2>Clear pricing. <span class="gold">Agency look, without the agency bill.</span></h2>
+      <p>Final price depends on length and style. Message us for an exact quote.</p>
     </div>
+    <div class="pk">
+      <div class="p rise"><h3>Festive greeting</h3><div class="price">AED 800 <small>from</small></div><div class="inr">≈ ₹18,000</div><ul><li>15–30 second branded greeting</li><li>Your logo, colours and message</li><li>Music included</li><li>16:9 + 9:16</li></ul><a class="btn btn-ghost" href="https://wa.me/918075667072?text=Hi%2C%20I%27m%20interested%20in%20a%20festive%20greeting%20video" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+      <div class="p hot rise"><span class="tag">Most popular</span><h3>Brand ad film</h3><div class="price">AED 1,500 <small>from</small></div><div class="inr">≈ ₹35,000</div><ul><li>30–45 second cinematic ad</li><li>Script, voiceover and music</li><li>2 rounds of revisions</li><li>16:9 + 9:16, ready to post</li></ul><a class="btn btn-gold" href="https://wa.me/918075667072?text=Hi%2C%20I%27m%20interested%20in%20a%20brand%20ad%20film" target="_blank" rel="noopener">Get a quote</a></div>
+      <div class="p rise"><h3>Monthly content</h3><div class="price">AED 2,500 <small>/ month</small></div><div class="inr">≈ ₹58,000 / month</div><ul><li>4 Reels or short ads a month</li><li>Festive greetings included</li><li>Content plan for your page</li><li>Priority turnaround</li></ul><a class="btn btn-ghost" href="https://wa.me/918075667072?text=Hi%2C%20I%27m%20interested%20in%20monthly%20content" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+    </div>
+  </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-    <div class="container" style="text-align: center;">
-        <h2 class="section-title">Tech Stack</h2>
-        <p class="section-subtitle">Tools and technologies I work with.</p>
-        <div class="skills-list">
-            <span class="skill-badge">Python</span>
-            <span class="skill-badge">JavaScript</span>
-            <span class="skill-badge">Flask</span>
-            <span class="skill-badge">Streamlit</span>
-            <span class="skill-badge">HTML/CSS</span>
-            <span class="skill-badge">SQLite</span>
-            <span class="skill-badge">PostgreSQL</span>
-            <span class="skill-badge">Playwright</span>
-            <span class="skill-badge">Tampermonkey</span>
-            <span class="skill-badge">REST APIs</span>
-            <span class="skill-badge">Web Scraping</span>
-            <span class="skill-badge">AI Tools</span>
-            <span class="skill-badge">Git</span>
-            <span class="skill-badge">PWA</span>
-        </div>
+<section style="background:var(--navy)">
+  <div class="wrap">
+    <div class="head rise"><div class="kicker">How it works</div><h2>From WhatsApp chat to <span class="gold">finished film.</span></h2></div>
+    <div class="steps">
+      <div class="st rise"><b>1 · Tell us about your brand</b><p>A quick WhatsApp chat: your business, your audience and what you want people to feel.</p></div>
+      <div class="st rise"><b>2 · Story &amp; look</b><p>We send the script, scenes and style for your approval before anything is made.</p></div>
+      <div class="st rise"><b>3 · First cut</b><p>You review a watermarked preview and ask for changes.</p></div>
+      <div class="st rise"><b>4 · Ready to post</b><p>Final files in every format, with music and voice, ready for Instagram, YouTube and WhatsApp.</p></div>
     </div>
+  </div>
 </section>
 
-<!-- CTA -->
-<section id="contact" class="cta">
-    <div class="container">
-        <h2>Got a project in mind?</h2>
-        <p>Tell me what you need automated, built, or fixed. I'll get back to you within 24 hours.</p>
-        <div class="hero-buttons">
-            <a href="mailto:junctionlabs.dev@gmail.com" class="btn btn-primary">Email Me</a>
-            <a href="https://www.instagram.com/forestjunctionnj/" class="btn btn-outline" target="_blank">Instagram</a>
-        </div>
-        <p style="margin-top: 24px; font-size: 0.9rem; color: var(--text-muted);">
-            <a href="mailto:junctionlabs.dev@gmail.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">junctionlabs.dev@gmail.com</a>
-        </p>
-        <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);">
-            Or DM me on <a href="https://www.instagram.com/forestjunctionnj/" target="_blank" style="color: var(--primary); text-decoration: none;">Instagram @forestjunctionnj</a>
-        </p>
+<section id="tech">
+  <div class="wrap">
+    <div class="head rise"><div class="kicker">Tech projects</div><h2>We build software too.</h2><p>Real tools we've built and shipped.</p></div>
+    <div class="tech">
+      <div class="t rise"><h3>SplitKaro</h3><p>Dead-simple expense splitter. Share a link, split costs, settle via UPI. No app install. PWA enabled.</p><a href="https://github.com/junctionlabs-dev/splitkaro" target="_blank" rel="noopener">View code →</a></div>
+      <div class="t rise"><h3>World Cup Predictions</h3><p>Multi-player prediction game for FIFA World Cup 2026 with leaderboards, scoring and group management.</p><a href="https://wc-predictions-whsi.onrender.com/" target="_blank" rel="noopener">Live demo →</a></div>
     </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="kicker">Let's make yours</div>
+    <h2>Your brand deserves a film people <span class="gold">remember.</span></h2>
+    <p>Message us. We reply within 24 hours.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="https://wa.me/918075667072?text=Hi%2C%20I%27m%20interested%20in%20an%20ad%20video" target="_blank" rel="noopener">💬 WhatsApp +91 8075 667 072</a>
+      <a class="btn btn-ghost" href="mailto:junctionlabs.dev@gmail.com">junctionlabs.dev@gmail.com</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-    <div class="container">
-        <p>Built by <strong>JunctionLabs</strong> &copy; 2026. All projects are real and shipped.</p>
-    </div>
+  <div class="wrap">
+    <span>© 2026 JunctionLabs · From the creators of Tale Junction</span>
+    <span><a href="https://wa.me/918075667072" target="_blank" rel="noopener">WhatsApp +91 8075 667 072</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@talejunction-nj" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp; <a href="mailto:junctionlabs.dev@gmail.com">Email</a></span>
+  </div>
 </footer>
 
+<a class="fab" href="https://wa.me/918075667072" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#05230f"><path d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  const reveal = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach(el => reveal.observe(el));
+  // play work clips only while visible
+  const vids = new IntersectionObserver((es) => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.35 });
+  document.querySelectorAll('.phone video').forEach(v => vids.observe(v));
+</script>
 </body>
 </html>
